@@ -10,6 +10,20 @@ promoted to `latest` the same day via the `promote-v*` workflow, OIDC dist-tag).
 published to npm; install them from a checkout (`link:`) or a locally built
 bundle.
 
+## 0.9.3-rc.2 (未发布)
+
+双版本工具面：同一份代码同时适配 DSH `0.2.2-rc.x` 与 `0.2.3-alpha.x`。
+
+- `lib/policy.js` 的只读工具名单：**保留** `working_directory`（rc 线仍有该工具，删掉会改变
+  现有只读行为），同时补上 0.2.3 新工具面里只读的那些——`document_render`、`document_convert`、
+  `cordis_inspect`、`list_session`、`list_workspace`、`session_search/query/trace`、
+  `session_event_read/search/trace`、`list_subagent_models`、`schedule_list/view`、
+  `team_task_get/list`、`load_workspace_dependencies`、`terminal_list/read`。
+- 仍判为写入或未知（只读模式下拒绝、`ask` 模式转本地审批）：`apply_patch`、`document_recalculate`、
+  `enter_worktree`/`exit_worktree`、`run_code`、`interrupt_agent`、`send_message`、`job_kill`、
+  `team_task_create/update`。
+- 单测：新增 8 条断言（新名识别、旧名保留、写类仍拒、不确定仍 `unknown`）。
+
 ## 0.9.3-rc.1 (published on `next`, 2026-11-13)
 
 编队面板接入：远端任务在会话页头的子智能体目录里有了自己的分区，可停止、可看详情。
