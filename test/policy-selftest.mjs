@@ -31,6 +31,15 @@ check('edit tool', classifyToolCall({ title: 'edit' }), 'write')
 check('unknown tool', classifyToolCall({ title: 'mystery_tool' }), 'unknown')
 check('missing call', classifyToolCall(undefined), 'unknown')
 check('all whitelist entries are lowercase', READ_ONLY_TOOL_NAMES.size > 20, true)
+// 0.2.3 工具面：新增的只读工具要被认出来，写入类仍然拒。
+check('document_render', classifyToolCall({ title: 'document_render' }), 'read-only')
+check('session_event_search', classifyToolCall({ title: 'session_event_search' }), 'read-only')
+check('cordis_inspect', classifyToolCall({ title: 'cordis_inspect' }), 'read-only')
+check('terminal_list', classifyToolCall({ title: 'terminal_list' }), 'read-only')
+check('working_directory removed', READ_ONLY_TOOL_NAMES.has('working_directory'), false)
+check('apply_patch is write', classifyToolCall({ title: 'apply_patch' }), 'write')
+check('document_recalculate stays unknown', classifyToolCall({ title: 'document_recalculate' }), 'unknown')
+check('enter_worktree stays unknown', classifyToolCall({ title: 'enter_worktree' }), 'unknown')
 
 // --- option picking -------------------------------------------------------
 const options = [
