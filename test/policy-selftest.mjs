@@ -36,7 +36,7 @@ check('document_render', classifyToolCall({ title: 'document_render' }), 'read-o
 check('session_event_search', classifyToolCall({ title: 'session_event_search' }), 'read-only')
 check('cordis_inspect', classifyToolCall({ title: 'cordis_inspect' }), 'read-only')
 check('terminal_list', classifyToolCall({ title: 'terminal_list' }), 'read-only')
-check('working_directory removed', READ_ONLY_TOOL_NAMES.has('working_directory'), false)
+check('working_directory kept for rc line', READ_ONLY_TOOL_NAMES.has('working_directory'), true)
 check('apply_patch is write', classifyToolCall({ title: 'apply_patch' }), 'write')
 check('document_recalculate stays unknown', classifyToolCall({ title: 'document_recalculate' }), 'unknown')
 check('enter_worktree stays unknown', classifyToolCall({ title: 'enter_worktree' }), 'unknown')
